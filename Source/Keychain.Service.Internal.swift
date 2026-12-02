@@ -43,7 +43,7 @@ extension Keychain.Service {
     ///   - includingData: Pass `true` to immediately requests raw password secret payload buffers; pass `false` for attribute metadata searches only.
     ///   - map: An asynchronous parsing closure strategy to map intercepted array nodes onto targeted types.
     /// - Returns: An un-ordered collection containing successfully transformed data nodes.
-    /// - Throws: An `OSStatus` error code if the low-level query breaks, or parsing exceptions if data formats are corrupted.
+    /// - Throws: A `Keychain.Error` if the query or decoding fails.
     func fetchData<T>(includingData: Bool, map: (Keychain.QueryData) async throws -> T) async throws -> [T] {
         var query = makeQuery()
         query[kSecMatchLimit] = kSecMatchLimitAll
@@ -52,7 +52,7 @@ extension Keychain.Service {
         var queryResult: AnyObject?
         let status = SecItemCopyMatching(query.CF, &queryResult)
         guard status != errSecItemNotFound else { return [] }
-        guard status == noErr else { throw status }
+        guard status == noErr else { throw Keychain.Error.security(status) }
         guard let result = queryResult as? [Keychain.QueryData] else { throw Keychain.Error.genericPasswordParsingError }
 
         var mappedResults: [T] = []
@@ -79,11 +79,11 @@ extension Keychain.Service {
     /// - Parameters:
     ///   - account: The unique string account name token descriptor.
     ///   - password: The encrypted binary password bytes payload container.
-    /// - Throws: A system `OSStatus` failure exception if active sandbox constraints restrict the insertion loop transaction.
+    /// - Throws: `Keychain.Error.security` if insertion fails.
     func add(account: String, password: Data) throws {
         let query = makeAddQuery(account: account, password: password)
         let status = SecItemAdd(query.CF, nil)
-        guard status == noErr else { throw status }
+        guard status == noErr else { throw Keychain.Error.security(status) }
     }
 
     func makeAddQuery(account: String, password: Data) -> Keychain.QueryData {
@@ -100,14 +100,14 @@ extension Keychain.Service {
     /// - Parameters:
     ///   - account: The unique target string account name token descriptor recorded in the store.
     ///   - password: The replacement encrypted binary password bytes payload container.
-    /// - Throws: A system `OSStatus` exception code if the item update loop transaction fails.
+    /// - Throws: `Keychain.Error.security` if the update fails.
     func update(account: String, password: Data) throws {
         let query = makeQuery(account: account)
 
         func updateValue(_ value: CFData) throws {
             let attributes = [kSecValueData: value]
             let status = SecItemUpdate(query.CF, attributes.CF)
-            guard status == noErr else { throw status }
+            guard status == noErr else { throw Keychain.Error.security(status) }
         }
 
 #if os(macOS)
@@ -116,7 +116,7 @@ extension Keychain.Service {
             var byte: UInt8 = 0
             try withUnsafePointer(to: &byte) { pointer in
                 guard let emptyData = CFDataCreateWithBytesNoCopy(nil, pointer, 0, kCFAllocatorNull) else {
-                    throw errSecAllocate
+                    throw Keychain.Error.security(errSecAllocate)
                 }
                 try updateValue(emptyData)
             }

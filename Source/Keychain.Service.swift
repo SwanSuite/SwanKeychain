@@ -33,7 +33,7 @@ public extension Keychain.Service {
         var queryResult: CFTypeRef?
         let status = SecItemCopyMatching(query.CF, &queryResult)
         guard status != errSecItemNotFound else { return nil }
-        guard status == noErr else { throw status }
+        guard status == noErr else { throw Keychain.Error.security(status) }
         guard let data = queryResult as? Data else {
             throw Keychain.Error.genericPasswordParsingError
         }
@@ -54,7 +54,7 @@ public extension Keychain.Service {
     ///   - account: The account identifier.
     ///   - data: The bytes to store.
     /// - Throws: `Keychain.Error.incompatibleAccessibilityWithSynchronization` for a device-only
-    ///   policy on a synchronizing service, or an `OSStatus` error if the Keychain write fails.
+    ///   policy on a synchronizing service, or `Keychain.Error.security` if the Keychain write fails.
     func save(account: String, data: Data) async throws {
         if synchronizable, accessibility?.allowsSynchronization == false {
             throw Keychain.Error.incompatibleAccessibilityWithSynchronization
@@ -62,13 +62,13 @@ public extension Keychain.Service {
         do {
             try update(account: account, password: data)
             return
-        } catch let status as OSStatus where status == errSecItemNotFound {
+        } catch Keychain.Error.security(errSecItemNotFound) {
             // The account needs a new item.
         }
 
         do {
             try add(account: account, password: data)
-        } catch let status as OSStatus where status == errSecDuplicateItem {
+        } catch Keychain.Error.security(errSecDuplicateItem) {
             try update(account: account, password: data)
         }
     }
@@ -78,11 +78,11 @@ public extension Keychain.Service {
     /// If the targeted key record is missing, the operation exits gracefully without throwing errors.
     ///
     /// - Parameter account: The unique target account identifier name string to delete.
-    /// - Throws: An execution `OSStatus` subsystem exception if active sandboxing boundaries block the erasure loop.
+    /// - Throws: `Keychain.Error.security` if the Keychain deletion fails.
     func delete(account: String) async throws {
         let query = makeQuery(account: account)
         let status = SecItemDelete(query.CF)
-        guard status == noErr || status == errSecItemNotFound else { throw status }
+        guard status == noErr || status == errSecItemNotFound else { throw Keychain.Error.security(status) }
     }
 
     /// Creates a convenience runtime interface wrapper bound to a dedicated account context descriptor asynchronously.
@@ -110,16 +110,16 @@ public extension Keychain.Service {
         try await fetchData(includingData: true, map: mapPasswordItem(data:))
     }
 
-    /// Renames an existing secure account identifier name token to a brand new designation structure asynchronously.
+    /// Renames an existing Keychain account.
     ///
     /// - Parameters:
     ///   - account: The active source account identifier name string currently recorded.
     ///   - newName: The target replacement account identifier string sequence.
-    /// - Throws: An `OSStatus` operational exception code if the item update loop is blocked by permission rules.
+    /// - Throws: `Keychain.Error.security` if the account is missing or the rename fails.
     func rename(account: String, to newName: String) async throws {
         let attributesToUpdate = [kSecAttrAccount: newName]
         let query = makeQuery(account: account)
         let status = SecItemUpdate(query.CF, attributesToUpdate.CF)
-        guard status == noErr || status == errSecItemNotFound else { throw status }
+        guard status == noErr else { throw Keychain.Error.security(status) }
     }
 }

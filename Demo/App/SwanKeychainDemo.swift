@@ -1,4 +1,3 @@
-import Security
 import SwiftUI
 import SwanKeychain
 
@@ -117,9 +116,6 @@ private struct SyncProbeView: View {
                 }
             } catch is CancellationError {
                 status = "Stopped waiting"
-            } catch let code as OSStatus {
-                let message = SecCopyErrorMessageString(code, nil) as String?
-                status = "Keychain error \(code)\(message.map { ": \($0)" } ?? "")"
             } catch {
                 status = error.localizedDescription
             }

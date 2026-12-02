@@ -7,6 +7,18 @@ import Testing
 
 struct KeychainSaveTests {
     @Test
+    func renamingMissingAccountReturnsSecurityError() async throws {
+        let service = Keychain.Service(id: "SwanKeychainTests.\(UUID())")
+        var item = try await service.obtainPassword(account: "missing")
+
+        await #expect(throws: Keychain.Error.security(errSecItemNotFound)) {
+            try await item.change(account: "renamed")
+        }
+        #expect(item.account == "missing")
+        try await service.delete(account: "missing")
+    }
+
+    @Test
     func rawDataRoundTripsWithoutTextDecoding() async throws {
         let service = Keychain.Service(id: "SwanKeychainTests.\(UUID())")
         let account = "test-account"

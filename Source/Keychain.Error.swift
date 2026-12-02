@@ -7,22 +7,37 @@
 //
 
 import Foundation
-
-/// A retroactive conformance bridge allowing native system status codes to be thrown as structured Swift errors.
-extension OSStatus: @retroactive Swift.Error {}
+import Security
 
 extension Keychain {
 
-    /// Specific cryptography errors thrown during processing pipelines inside the framework's Keychain module layer.
-    public enum Error: Swift.Error {
+    /// An error raised while accessing Keychain items or converting their values.
+    public enum Error: LocalizedError, Equatable {
 
-        /// Indicates that raw data bytes extracted from the Security database failed format parsing or textual string layout translation loops.
+        /// A Security framework operation failed with the given status code.
+        case security(OSStatus)
+
+        /// The stored value or attributes could not be decoded.
         case genericPasswordParsingError
 
-        /// Indicates that the plain-text password string layout failed character conversion transformations required for binary encoding.
+        /// The password could not be encoded as UTF-8.
         case passwordEncodingError
 
         /// A device-only accessibility policy was combined with iCloud synchronization.
         case incompatibleAccessibilityWithSynchronization
+
+        public var errorDescription: String? {
+            switch self {
+            case .security(let status):
+                let message = SecCopyErrorMessageString(status, nil) as String?
+                return "Keychain error \(status)\(message.map { ": \($0)" } ?? "")"
+            case .genericPasswordParsingError:
+                return "The Keychain item could not be decoded."
+            case .passwordEncodingError:
+                return "The password could not be encoded as UTF-8."
+            case .incompatibleAccessibilityWithSynchronization:
+                return "Device-only Keychain items cannot synchronize through iCloud."
+            }
+        }
     }
 }
