@@ -1,0 +1,520 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		398162B24F829C86411AD200 /* SwanKeychainDemo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56285DA107BAEC62BE987B23 /* SwanKeychainDemo.swift */; };
+		52659E85C0E5B9C7B2A71AF4 /* SwanKeychain in Frameworks */ = {isa = PBXBuildFile; productRef = 90DEE53D7C0DA1C4BAE7A09E /* SwanKeychain */; };
+		54D4DDB7B85C8F1198678FBE /* SwanKeychain in Frameworks */ = {isa = PBXBuildFile; productRef = CFAF9DE8C09E7E09325C4EB3 /* SwanKeychain */; };
+		62C82EA9E1F9E83F33745D84 /* SwanKeychain in Frameworks */ = {isa = PBXBuildFile; productRef = 2076655D33099F279FE5D6AD /* SwanKeychain */; };
+		6767FF05846390DBD2AABBA5 /* SwanKeychainDemo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56285DA107BAEC62BE987B23 /* SwanKeychainDemo.swift */; };
+		969A999898DAB9DA0586DA27 /* SwanKeychainDemo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56285DA107BAEC62BE987B23 /* SwanKeychainDemo.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		04B0A26CF274101735787D00 /* SwanKeychainDemo-iOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "SwanKeychainDemo-iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		468688CB9052C52D69A6DFE2 /* SwanKeychain */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SwanKeychain; path = ..; sourceTree = SOURCE_ROOT; };
+		56285DA107BAEC62BE987B23 /* SwanKeychainDemo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwanKeychainDemo.swift; sourceTree = "<group>"; };
+		6D59162B32CF1EE4B6C87BB4 /* SwanKeychainDemo-watchOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "SwanKeychainDemo-watchOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		7575AE0DCBFD710BD7372778 /* SwanKeychainDemo-macOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "SwanKeychainDemo-macOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		177D46A70ABFA54A4B317F59 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				54D4DDB7B85C8F1198678FBE /* SwanKeychain in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3B08016A33793E509DB881E9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				52659E85C0E5B9C7B2A71AF4 /* SwanKeychain in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		527F5E32B1932C05C5ECFA36 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				62C82EA9E1F9E83F33745D84 /* SwanKeychain in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		7E2B85C79AF9CFF54FAA0058 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				56285DA107BAEC62BE987B23 /* SwanKeychainDemo.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		8430EFE3A12F456AC9D4C789 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				468688CB9052C52D69A6DFE2 /* SwanKeychain */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		8D829E73FE9B37F2A46D746E = {
+			isa = PBXGroup;
+			children = (
+				7E2B85C79AF9CFF54FAA0058 /* App */,
+				8430EFE3A12F456AC9D4C789 /* Packages */,
+				B9957ECB5B02A15B7D90533C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B9957ECB5B02A15B7D90533C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				04B0A26CF274101735787D00 /* SwanKeychainDemo-iOS.app */,
+				7575AE0DCBFD710BD7372778 /* SwanKeychainDemo-macOS.app */,
+				6D59162B32CF1EE4B6C87BB4 /* SwanKeychainDemo-watchOS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0C9698CC07B0497A098DEDB9 /* SwanKeychainDemo-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A71BF51545398459BDA9F1BD /* Build configuration list for PBXNativeTarget "SwanKeychainDemo-iOS" */;
+			buildPhases = (
+				715DE930E826FC5EBA5D0C00 /* Sources */,
+				3B08016A33793E509DB881E9 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "SwanKeychainDemo-iOS";
+			packageProductDependencies = (
+				90DEE53D7C0DA1C4BAE7A09E /* SwanKeychain */,
+			);
+			productName = "SwanKeychainDemo-iOS";
+			productReference = 04B0A26CF274101735787D00 /* SwanKeychainDemo-iOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		43D46C4613E33BD1395A7721 /* SwanKeychainDemo-watchOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BC31135D64A9053C6D42FBD0 /* Build configuration list for PBXNativeTarget "SwanKeychainDemo-watchOS" */;
+			buildPhases = (
+				F42CBC094DA35D9CC5B77604 /* Sources */,
+				527F5E32B1932C05C5ECFA36 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "SwanKeychainDemo-watchOS";
+			packageProductDependencies = (
+				2076655D33099F279FE5D6AD /* SwanKeychain */,
+			);
+			productName = "SwanKeychainDemo-watchOS";
+			productReference = 6D59162B32CF1EE4B6C87BB4 /* SwanKeychainDemo-watchOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		73C8ADF68872FA2B384C9455 /* SwanKeychainDemo-macOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1F3D5518ECDE7D05CDF616E2 /* Build configuration list for PBXNativeTarget "SwanKeychainDemo-macOS" */;
+			buildPhases = (
+				F62970DAE6BAE9700EA40CE7 /* Sources */,
+				177D46A70ABFA54A4B317F59 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "SwanKeychainDemo-macOS";
+			packageProductDependencies = (
+				CFAF9DE8C09E7E09325C4EB3 /* SwanKeychain */,
+			);
+			productName = "SwanKeychainDemo-macOS";
+			productReference = 7575AE0DCBFD710BD7372778 /* SwanKeychainDemo-macOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DD40C16704D76E6A35018C93 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					0C9698CC07B0497A098DEDB9 = {
+						ProvisioningStyle = Automatic;
+					};
+					43D46C4613E33BD1395A7721 = {
+						ProvisioningStyle = Automatic;
+					};
+					73C8ADF68872FA2B384C9455 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = A9469C2381D66E1BB30EA6FC /* Build configuration list for PBXProject "SwanKeychainDemo" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 8D829E73FE9B37F2A46D746E;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				64E6EF3208A685BD0813886B /* XCLocalSwiftPackageReference ".." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B9957ECB5B02A15B7D90533C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0C9698CC07B0497A098DEDB9 /* SwanKeychainDemo-iOS */,
+				73C8ADF68872FA2B384C9455 /* SwanKeychainDemo-macOS */,
+				43D46C4613E33BD1395A7721 /* SwanKeychainDemo-watchOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		715DE930E826FC5EBA5D0C00 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6767FF05846390DBD2AABBA5 /* SwanKeychainDemo.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F42CBC094DA35D9CC5B77604 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				398162B24F829C86411AD200 /* SwanKeychainDemo.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F62970DAE6BAE9700EA40CE7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				969A999898DAB9DA0586DA27 /* SwanKeychainDemo.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		2457C4FDE7D06ECC14CE2F5F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/SwanKeychainDemo.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.swansuite.SwanKeychainDemo.macos;
+				PRODUCT_NAME = SwanKeychainDemo;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		3716940FAFBD672264C19898 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/SwanKeychainDemo.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.swansuite.SwanKeychainDemo.ios;
+				PRODUCT_NAME = SwanKeychainDemo;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		42FC59923467223AC3F196B3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWAN_KEYCHAIN_GROUP = "$(DEVELOPMENT_TEAM).org.swansuite.SwanKeychainDemo.shared";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				WATCHOS_DEPLOYMENT_TARGET = 9.0;
+			};
+			name = Release;
+		};
+		4DA66F68274CD23AB4E195B4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWAN_KEYCHAIN_GROUP = "$(DEVELOPMENT_TEAM).org.swansuite.SwanKeychainDemo.shared";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				WATCHOS_DEPLOYMENT_TARGET = 9.0;
+			};
+			name = Debug;
+		};
+		764113E3ACFD7289990B578C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/SwanKeychainDemo.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.swansuite.SwanKeychainDemo.macos;
+				PRODUCT_NAME = SwanKeychainDemo;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		AD3232F7BF5F8447DBFA48C3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/SwanKeychainDemo.entitlements;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKWatchOnly = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = org.swansuite.SwanKeychainDemo.watchos;
+				PRODUCT_NAME = SwanKeychainDemo;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		F11A3C189D3D1C5F95A7E30C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/SwanKeychainDemo.entitlements;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKWatchOnly = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = org.swansuite.SwanKeychainDemo.watchos;
+				PRODUCT_NAME = SwanKeychainDemo;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		FF4B303AC2B9CD9E93567A8B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/SwanKeychainDemo.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.swansuite.SwanKeychainDemo.ios;
+				PRODUCT_NAME = SwanKeychainDemo;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1F3D5518ECDE7D05CDF616E2 /* Build configuration list for PBXNativeTarget "SwanKeychainDemo-macOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				764113E3ACFD7289990B578C /* Debug */,
+				2457C4FDE7D06ECC14CE2F5F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A71BF51545398459BDA9F1BD /* Build configuration list for PBXNativeTarget "SwanKeychainDemo-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FF4B303AC2B9CD9E93567A8B /* Debug */,
+				3716940FAFBD672264C19898 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A9469C2381D66E1BB30EA6FC /* Build configuration list for PBXProject "SwanKeychainDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4DA66F68274CD23AB4E195B4 /* Debug */,
+				42FC59923467223AC3F196B3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BC31135D64A9053C6D42FBD0 /* Build configuration list for PBXNativeTarget "SwanKeychainDemo-watchOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AD3232F7BF5F8447DBFA48C3 /* Debug */,
+				F11A3C189D3D1C5F95A7E30C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		64E6EF3208A685BD0813886B /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2076655D33099F279FE5D6AD /* SwanKeychain */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SwanKeychain;
+		};
+		90DEE53D7C0DA1C4BAE7A09E /* SwanKeychain */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SwanKeychain;
+		};
+		CFAF9DE8C09E7E09325C4EB3 /* SwanKeychain */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SwanKeychain;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = DD40C16704D76E6A35018C93 /* Project object */;
+}
