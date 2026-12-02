@@ -102,10 +102,28 @@ extension Keychain.Service {
     ///   - password: The replacement encrypted binary password bytes payload container.
     /// - Throws: A system `OSStatus` exception code if the item update loop transaction fails.
     func update(account: String, password: Data) throws {
-        let attributesToUpdate = [kSecValueData: password]
         let query = makeQuery(account: account)
-        let status = SecItemUpdate(query.CF, attributesToUpdate.CF)
-        guard status == noErr else { throw status }
+
+        func updateValue(_ value: CFData) throws {
+            let attributes = [kSecValueData: value]
+            let status = SecItemUpdate(query.CF, attributes.CF)
+            guard status == noErr else { throw status }
+        }
+
+#if os(macOS)
+        if password.isEmpty {
+            // The file-based Keychain treats a null byte pointer as an instruction to keep the old value.
+            var byte: UInt8 = 0
+            try withUnsafePointer(to: &byte) { pointer in
+                guard let emptyData = CFDataCreateWithBytesNoCopy(nil, pointer, 0, kCFAllocatorNull) else {
+                    throw errSecAllocate
+                }
+                try updateValue(emptyData)
+            }
+            return
+        }
+#endif
+        try updateValue(password as CFData)
     }
 
     /// Builds a base query map pre-configured with the service's current context routing credentials.

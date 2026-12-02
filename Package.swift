@@ -6,9 +6,19 @@ let package = Package(
     name: "SwanKeychain",
     platforms: [.macOS(.v13), .iOS(.v16), .tvOS(.v16), .watchOS(.v9)],
     products: [.library(name: "SwanKeychain", targets: ["SwanKeychain"])],
-    dependencies: [],
+    dependencies: [
+        .package(url: "https://github.com/SwanSuite/SwanCore", from: "1.0.0")
+    ],
     targets: [
-        .target(name: "SwanKeychain", path: "Source"),
-        .testTarget(name: "SwanKeychainTests", dependencies: ["SwanKeychain"], path: "Tests")
+        .target(
+            name: "SwanKeychain",
+            dependencies: [.product(name: "SwanCore", package: "SwanCore")],
+            path: "Source"
+        ),
+        .testTarget(
+            name: "SwanKeychainTests",
+            dependencies: ["SwanKeychain", .product(name: "SwanCore", package: "SwanCore")],
+            path: "Tests"
+        )
     ]
 )

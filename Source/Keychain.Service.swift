@@ -14,14 +14,18 @@ public extension Keychain.Service {
     /// A convenience alias routing to the framework's secure credential model wrapper layer.
     typealias GenericPassword = Keychain.GenericPassword
 
-    /// Extracts a secure text password string payload associated with a specific identifier account name asynchronously.
-    ///
-    /// The operation executes on the system cooperative pool to avoid freezing the main user interface.
-    ///
-    /// - Parameter account: The unique identifier account name token matching the record target boundary.
-    /// - Returns: The extracted decrypted plain-text password string layout representation, or `nil` if the entry is absent.
-    /// - Throws: An `OSStatus` error code if the Security framework fails, or a ``Keychain/Error/genericPasswordParsingError`` if binary decoding fails.
+    /// Reads a UTF-8 password. Returns `nil` if the account has no entry.
+    /// Throws `Keychain.Error.genericPasswordParsingError` if the stored bytes are invalid UTF-8.
     func fetchPassword(account: String) async throws -> String? {
+        guard let data = try await fetchData(account: account) else { return nil }
+        guard let password = String(data: data, encoding: .utf8) else {
+            throw Keychain.Error.genericPasswordParsingError
+        }
+        return password
+    }
+
+    /// Reads the stored bytes. Returns `nil` if the account has no entry.
+    func fetchData(account: String) async throws -> Data? {
         var query = makeQuery(account: account)
         query[kSecMatchLimit] = kSecMatchLimitOne
         query[kSecReturnAttributes] = false
@@ -30,40 +34,42 @@ public extension Keychain.Service {
         let status = SecItemCopyMatching(query.CF, &queryResult)
         guard status != errSecItemNotFound else { return nil }
         guard status == noErr else { throw status }
-        guard let valueData = queryResult as? Data,
-              let password = String(data: valueData, encoding: .utf8)
-        else {
+        guard let data = queryResult as? Data else {
             throw Keychain.Error.genericPasswordParsingError
         }
-        return password
+        return data
     }
 
-    /// Saves a password for an account, replacing the stored value if the item already exists.
+    /// Saves a password as UTF-8, replacing any value stored for the account.
+    func save(account: String, password: String) async throws {
+        try await save(account: account, data: encode(password))
+    }
+
+    /// Saves raw bytes, replacing any value stored for the account.
     ///
     /// New items use the service's accessibility policy. Replacing a value preserves the existing policy.
     /// If another writer inserts the item concurrently, the save retries the update.
     ///
     /// - Parameters:
-    ///   - account: The unique target account name token to bind the credentials payload onto.
-    ///   - password: The source plain-text password string value sequence to encrypt.
+    ///   - account: The account identifier.
+    ///   - data: The bytes to store.
     /// - Throws: `Keychain.Error.incompatibleAccessibilityWithSynchronization` for a device-only
     ///   policy on a synchronizing service, or an `OSStatus` error if the Keychain write fails.
-    func save(account: String, password: String) async throws {
+    func save(account: String, data: Data) async throws {
         if synchronizable, accessibility?.allowsSynchronization == false {
             throw Keychain.Error.incompatibleAccessibilityWithSynchronization
         }
-        let passwordData = try encode(password)
         do {
-            try update(account: account, password: passwordData)
+            try update(account: account, password: data)
             return
         } catch let status as OSStatus where status == errSecItemNotFound {
             // The account needs a new item.
         }
 
         do {
-            try add(account: account, password: passwordData)
+            try add(account: account, password: data)
         } catch let status as OSStatus where status == errSecDuplicateItem {
-            try update(account: account, password: passwordData)
+            try update(account: account, password: data)
         }
     }
 
