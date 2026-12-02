@@ -39,16 +39,29 @@ public struct Keychain: Sendable {
         /// setting, but does not synchronize app Keychain items through iCloud.
         public let synchronizable: Bool
 
-        /// Creates a service that can opt in to iCloud Keychain synchronization.
+        /// The accessibility policy for newly created items. `nil` uses the system default.
+        ///
+        /// On macOS an explicit policy selects the Data Protection Keychain for all operations
+        /// through this service. Updating an existing item preserves its accessibility.
+        public let accessibility: Accessibility?
+
+        /// Creates a Keychain service with optional synchronization and accessibility policies.
         ///
         /// - Parameters:
         ///   - id: The Keychain service identifier.
         ///   - accessGroup: A Keychain access group the app can use. Defaults to `nil`.
         ///   - synchronizable: Whether operations should target synchronizable items. Defaults to `false`.
-        public init(id: String, accessGroup: String? = nil, synchronizable: Bool = false) {
+        ///   - accessibility: The policy for new items. Defaults to `nil`.
+        public init(
+            id: String,
+            accessGroup: String? = nil,
+            synchronizable: Bool = false,
+            accessibility: Accessibility? = nil
+        ) {
             self.id = id
             self.accessGroup = accessGroup
             self.synchronizable = synchronizable
+            self.accessibility = accessibility
         }
     }
 }

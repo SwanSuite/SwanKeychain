@@ -21,5 +21,8 @@ extension Keychain {
 
         /// Indicates that the plain-text password string layout failed character conversion transformations required for binary encoding.
         case passwordEncodingError
+
+        /// A device-only accessibility policy was combined with iCloud synchronization.
+        case incompatibleAccessibilityWithSynchronization
     }
 }

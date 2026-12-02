@@ -40,13 +40,18 @@ public extension Keychain.Service {
 
     /// Saves a password for an account, replacing the stored value if the item already exists.
     ///
+    /// New items use the service's accessibility policy. Replacing a value preserves the existing policy.
     /// If another writer inserts the item concurrently, the save retries the update.
     ///
     /// - Parameters:
     ///   - account: The unique target account name token to bind the credentials payload onto.
     ///   - password: The source plain-text password string value sequence to encrypt.
-    /// - Throws: An `OSStatus` error if the Keychain write fails.
+    /// - Throws: `Keychain.Error.incompatibleAccessibilityWithSynchronization` for a device-only
+    ///   policy on a synchronizing service, or an `OSStatus` error if the Keychain write fails.
     func save(account: String, password: String) async throws {
+        if synchronizable, accessibility?.allowsSynchronization == false {
+            throw Keychain.Error.incompatibleAccessibilityWithSynchronization
+        }
         let passwordData = try encode(password)
         do {
             try update(account: account, password: passwordData)

@@ -60,6 +60,62 @@ struct KeychainServicesTests {
         #expect(synced.makeQuery()[kSecAttrSynchronizable] == true)
     }
 
+    @Test
+    func accessibilityOnlyAppliesToAddQueries() {
+        let defaultService = Keychain.Service(id: "io.swankit.stub")
+        let defaultAddQuery = defaultService.makeAddQuery(account: "test", password: Data())
+        #expect(defaultAddQuery[kSecAttrAccessible as String] == nil)
+
+        let service = Keychain.Service(
+            id: defaultService.id,
+            synchronizable: true,
+            accessibility: .afterFirstUnlock
+        )
+        let lookup = service.makeQuery(account: "test")
+        let add = service.makeAddQuery(account: "test", password: Data([0x00]))
+        let accessibility: String? = add[kSecAttrAccessible]
+
+        #expect(lookup[kSecAttrAccessible as String] == nil)
+        #expect(accessibility == kSecAttrAccessibleAfterFirstUnlock as String)
+        #expect(add[kSecAttrSynchronizable] == true)
+#if os(macOS)
+        #expect(lookup[kSecUseDataProtectionKeychain] == true)
+        #expect(add[kSecUseDataProtectionKeychain] == true)
+#endif
+    }
+
+    @Test
+    func accessibilityRoundTripsSupportedSecurityValues() {
+        let pairs: [(Keychain.Accessibility, CFString)] = [
+            (.whenUnlocked, kSecAttrAccessibleWhenUnlocked),
+            (.afterFirstUnlock, kSecAttrAccessibleAfterFirstUnlock),
+            (.whenUnlockedThisDeviceOnly, kSecAttrAccessibleWhenUnlockedThisDeviceOnly),
+            (.afterFirstUnlockThisDeviceOnly, kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly),
+            (.whenPasscodeSetThisDeviceOnly, kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly)
+        ]
+        for (accessibility, rawValue) in pairs {
+            #expect(accessibility.rawValue == rawValue)
+            #expect(Keychain.Accessibility(rawValue: rawValue) == accessibility)
+        }
+        #expect(Keychain.Accessibility(rawValue: "unsupported" as CFString) == nil)
+    }
+
+    @Test(arguments: [
+        Keychain.Accessibility.whenUnlockedThisDeviceOnly,
+        .afterFirstUnlockThisDeviceOnly,
+        .whenPasscodeSetThisDeviceOnly
+    ])
+    func saveRejectsDeviceOnlyAccessibilityWithSynchronization(accessibility: Keychain.Accessibility) async {
+        let service = Keychain.Service(
+            id: "io.swankit.stub",
+            synchronizable: true,
+            accessibility: accessibility
+        )
+        await #expect(throws: Keychain.Error.incompatibleAccessibilityWithSynchronization) {
+            try await service.save(account: "test", password: "value")
+        }
+    }
+
     // MARK: - 2. Metadata Dictionary Parsing Tests
 
     @Test("Keychain: Verify mapAccount extracts identifier strings and throws on missing attributes")

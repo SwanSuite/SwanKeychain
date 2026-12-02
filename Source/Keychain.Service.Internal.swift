@@ -81,10 +81,18 @@ extension Keychain.Service {
     ///   - password: The encrypted binary password bytes payload container.
     /// - Throws: A system `OSStatus` failure exception if active sandbox constraints restrict the insertion loop transaction.
     func add(account: String, password: Data) throws {
-        var query = makeQuery(account: account)
-        query[kSecValueData] = password
+        let query = makeAddQuery(account: account, password: password)
         let status = SecItemAdd(query.CF, nil)
         guard status == noErr else { throw status }
+    }
+
+    func makeAddQuery(account: String, password: Data) -> Keychain.QueryData {
+        var query = makeQuery(account: account)
+        query[kSecValueData] = password
+        if let accessibility {
+            query[kSecAttrAccessible] = accessibility.rawValue
+        }
+        return query
     }
 
     /// Mutates existing secure password payload attribute blocks associated with a specific key.
@@ -109,12 +117,12 @@ extension Keychain.Service {
     func makeQuery(account: String? = nil, secClass: Keychain.SecClass = .genericPassword) -> Keychain.QueryData {
         var query = Keychain.QueryData()
         query.setSecClass(secClass)
-        if let accessGroup {
-            query[kSecAttrAccessGroup] = accessGroup
+        query[kSecAttrAccessGroup] = accessGroup
 #if os(macOS)
+        if accessGroup != nil || accessibility != nil {
             query[kSecUseDataProtectionKeychain] = true
-#endif
         }
+#endif
         if synchronizable {
             query[kSecAttrSynchronizable] = true
         }
