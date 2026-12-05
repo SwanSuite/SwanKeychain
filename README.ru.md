@@ -1,6 +1,11 @@
 # SwanKeychain
 
-[English](README.md)
+[![Swift 6](https://img.shields.io/badge/Swift-6-52B1F4.svg)](https://www.swift.org/)
+[![Swift Package Manager](https://img.shields.io/badge/Swift_Package_Manager-compatible-52B1F4.svg)](https://www.swift.org/documentation/package-manager/)
+![Platforms](https://img.shields.io/badge/platforms-macOS_%7C_iOS_%7C_tvOS_%7C_watchOS-lightgrey.svg)
+[![MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+[![English](https://img.shields.io/badge/Language-English-EBAC73.svg)](README.md)
 
 SwanKeychain — пакет Swift для хранения секретов приложения в Apple Keychain. Поддерживает записи общего типа для строк UTF-8, двоичных данных `Data`, значений в формате JSON и моделей SwanCore `Storable`.
 
@@ -42,6 +47,6 @@ try await service.delete(account: "session")
 
 Параметр `accessibility` задаёт политику для новых записей, например `.afterFirstUnlockThisDeviceOnly`. Обновление сохраняет политику существующей записи. Политики `ThisDeviceOnly` несовместимы с синхронизацией. На macOS явная группа или политика доступности выбирает Data Protection Keychain.
 
-Для проверки синхронизации между iPhone, Mac и Apple Watch используйте [демо iCloud Keychain](Demo/README.md).
+Для проверки синхронизации между iPhone, Mac и Apple Watch используйте [демо iCloud Keychain](Demo/README.ru.md).
 
 [Лицензия MIT](LICENSE)

@@ -1,5 +1,7 @@
 # SwanKeychain iCloud Keychain Demo
 
+[![Русский](https://img.shields.io/badge/Language-%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-52B1F4.svg)](README.ru.md)
+
 Open [SwanKeychainDemo.xcodeproj](SwanKeychainDemo.xcodeproj). Select the same Apple Developer team under **Signing & Capabilities** for all targets you plan to use. The project uses the local SwanKeychain package and requests the same Keychain Access Group on each platform.
 
 The group's full name comes from the `SWAN_KEYCHAIN_GROUP` build setting and is used in both the signed entitlement and the app's configuration. If your provisioning profiles use a different App ID prefix, set this build setting to the full group authorized by all profiles.
