@@ -1,17 +1,25 @@
 # SwanKeychain
 
-[![Swift 6](https://img.shields.io/badge/Swift-6-52B1F4.svg)](https://www.swift.org/)
+SwanKeychain — пакет Swift для хранения секретов приложения в Apple Keychain. Поддерживает записи общего типа для строк UTF-8, двоичных данных `Data`, значений в формате JSON и моделей SwanCore `Storable`.
+
+[![Swift 6](https://img.shields.io/badge/Swift-6-F49124.svg)](https://www.swift.org/)
 [![Swift Package Manager](https://img.shields.io/badge/Swift_Package_Manager-compatible-52B1F4.svg)](https://www.swift.org/documentation/package-manager/)
-![Platforms](https://img.shields.io/badge/platforms-macOS_%7C_iOS_%7C_tvOS_%7C_watchOS-lightgrey.svg)
-[![MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Platforms](https://img.shields.io/badge/platforms-macOS_%7C_iOS_%7C_tvOS_%7C_watchOS-52B1F4.svg)](#требования)
+![Repository Size](https://img.shields.io/github/repo-size/SwanSuite/SwanKeychain?color=lightgray)
+[![GitHub release](https://img.shields.io/github/v/release/SwanSuite/SwanKeychain?color=52B1F4)](https://github.com/SwanSuite/SwanKeychain/releases)
 
 [![English](https://img.shields.io/badge/Language-English-EBAC73.svg)](README.md)
 
-SwanKeychain — пакет Swift для хранения секретов приложения в Apple Keychain. Поддерживает записи общего типа для строк UTF-8, двоичных данных `Data`, значений в формате JSON и моделей SwanCore `Storable`.
-
 ## Требования
 
-Swift 6.0 или новее. macOS 10.15, iOS 13, tvOS 13 или watchOS 6 и новее. Пакет зависит от SwanCore.
+Swift 6.0 или новее. Пакет зависит от SwanCore.
+
+| Платформа | Минимальная версия |
+| --- | ---: |
+| iOS | 13 |
+| macOS | 10.15 |
+| tvOS | 13 |
+| watchOS | 6 |
 
 ## Подключение
 
