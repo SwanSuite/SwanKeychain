@@ -4,8 +4,15 @@ import PackageDescription
 
 let package = Package(
     name: "SwanKeychain",
-    platforms: [.macOS(.v13), .iOS(.v16), .tvOS(.v16), .watchOS(.v9)],
-    products: [.library(name: "SwanKeychain", targets: ["SwanKeychain"])],
+    platforms: [
+        .macOS(.v13),
+        .iOS(.v16),
+        .tvOS(.v16),
+        .watchOS(.v9)
+    ],
+    products: [
+        .library(name: "SwanKeychain", targets: ["SwanKeychain"])
+    ],
     dependencies: [
         .package(url: "https://github.com/SwanSuite/SwanCore", from: "1.0.0")
     ],
@@ -17,7 +24,10 @@ let package = Package(
         ),
         .testTarget(
             name: "SwanKeychainTests",
-            dependencies: ["SwanKeychain", .product(name: "SwanCore", package: "SwanCore")],
+            dependencies: [
+                "SwanKeychain",
+                .product(name: "SwanCore", package: "SwanCore")
+            ],
             path: "Tests"
         )
     ]
