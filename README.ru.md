@@ -11,14 +11,14 @@ SwanKeychain — пакет Swift для хранения секретов пр�
 
 ## Требования
 
-Swift 6.0 или новее. macOS 13, iOS 16, tvOS 16 или watchOS 9 и новее. Пакет зависит от SwanCore.
+Swift 6.0 или новее. macOS 10.15, iOS 13, tvOS 13 или watchOS 6 и новее. Пакет зависит от SwanCore.
 
 ## Подключение
 
 Добавьте пакет в Xcode и подключите продукт `SwanKeychain` либо добавьте его в свой Swift-пакет.
 
 ```swift
-.package(url: "https://github.com/SwanSuite/SwanKeychain", from: "1.0.0")
+.package(url: "https://github.com/SwanSuite/SwanKeychain", from: "1.1.0")
 ```
 
 ```swift

@@ -11,14 +11,14 @@ SwanKeychain is a Swift package for storing app secrets in Apple Keychain. It su
 
 ## Requirements
 
-Swift 6.0 or later. macOS 13, iOS 16, tvOS 16, or watchOS 9 or later. The package depends on SwanCore.
+Swift 6.0 or later. macOS 10.15, iOS 13, tvOS 13, or watchOS 6 or later. The package depends on SwanCore.
 
 ## Installation
 
 Add the package in Xcode and link the `SwanKeychain` product, or add it to your Swift package.
 
 ```swift
-.package(url: "https://github.com/SwanSuite/SwanKeychain", from: "1.0.0")
+.package(url: "https://github.com/SwanSuite/SwanKeychain", from: "1.1.0")
 ```
 
 ```swift

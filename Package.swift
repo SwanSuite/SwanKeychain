@@ -5,16 +5,16 @@ import PackageDescription
 let package = Package(
     name: "SwanKeychain",
     platforms: [
-        .macOS(.v13),
-        .iOS(.v16),
-        .tvOS(.v16),
-        .watchOS(.v9)
+        .macOS(.v10_15),
+        .iOS(.v13),
+        .tvOS(.v13),
+        .watchOS(.v6)
     ],
     products: [
         .library(name: "SwanKeychain", targets: ["SwanKeychain"])
     ],
     dependencies: [
-        .package(url: "https://github.com/SwanSuite/SwanCore", from: "1.0.0")
+        .package(url: "https://github.com/SwanSuite/SwanCore", from: "1.2.0")
     ],
     targets: [
         .target(
